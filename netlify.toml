@@ -1,0 +1,16 @@
+[build]
+  publish = "public"
+  command = "node scripts/make-template.mjs"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Las páginas del cuestionario entregado y la API nunca se guardan en caché
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
