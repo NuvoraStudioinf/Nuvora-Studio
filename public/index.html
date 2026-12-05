@@ -288,7 +288,7 @@ document.addEventListener('click',function(e){if(!n.contains(e.target))set(false
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 matchMedia('(min-width:701px)').addEventListener('change',function(){set(false)});})();</script>
 <script>
-/* NUVORA · 1) Recibe el cuestionario (iframe), lo guarda como borrador privado en el servidor y salta a Stripe Checkout. */
+/* NUVORA · 1) Recibe el cuestionario (iframe), lo guarda como borrador privado en el servidor y salta al enlace de pago de Stripe del pack. */
 (function(){
 var fr=document.getElementById('fr');
 function tell(m){try{fr.contentWindow.postMessage(m,'*')}catch(e){}}
@@ -298,7 +298,7 @@ addEventListener('message',function(e){
  fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cfg:c.cfg})})
  .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}return{ok:r.ok,j:j,s:r.status}})})
  .then(function(x){
-  if(!x.ok||typeof x.j.url!=='string'||x.j.url.indexOf('https://checkout.stripe.com/')!==0)throw new Error(x.j.error||(x.s===413?'El cuestionario pesa demasiado. Usa menos fotos o más pequeñas.':(x.s===404||x.s===405)?'El servidor de pagos aún no está conectado. Despliega la web en Netlify (ver README).':'No se pudo iniciar el pago. Inténtalo de nuevo.'));
+  if(!x.ok||typeof x.j.url!=='string'||x.j.url.indexOf('https://buy.stripe.com/')!==0)throw new Error(x.j.error||(x.s===413?'El cuestionario pesa demasiado. Usa menos fotos o más pequeñas.':(x.s===404||x.s===405)?'El servidor de pagos aún no está conectado. Despliega la web en Netlify (ver README).':'No se pudo iniciar el pago. Inténtalo de nuevo.'));
   location.href=x.j.url})
  .catch(function(err){tell({nvCheckoutError:err.message||'Error de conexión. Inténtalo de nuevo.'})});
 });

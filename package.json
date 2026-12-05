@@ -1,0 +1,13 @@
+{
+  "name": "nuvora-studio",
+  "version": "1.0.0",
+  "description": "Nuvora Studio · Netlify + Stripe",
+  "scripts": {
+    "build": "node scripts/make-template.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "stripe": "^23.2.0"
+  }
+}

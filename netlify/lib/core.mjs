@@ -9,7 +9,23 @@ export const deps = {
   stripe: () => new Stripe(process.env.STRIPE_SECRET_KEY)
 };
 export const SIZES = [5, 10, 20, 30];
-export const priceFor = n => (SIZES.includes(n) ? process.env['STRIPE_PRICE_' + n] : undefined);
+// Tus enlaces de pago de Stripe, uno por pack (nº de preguntas -> enlace)
+export const LINKS = {
+  5: 'https://buy.stripe.com/7sY6oH7VZ2pT4D4etMgjC00',
+  10: 'https://buy.stripe.com/3cI7sL2BF4y1c5wclEgjC01',
+  20: 'https://buy.stripe.com/00w14nb8b3tX8Tk0CWgjC02',
+  30: 'https://buy.stripe.com/dRm8wPekne8BedE2L4gjC03'
+};
+// Id interno (plink_...) de cada enlace, consultado a Stripe y guardado en memoria
+const plinkIds = {};
+export async function plinkId(n) {
+  if (plinkIds[n]) return plinkIds[n];
+  for await (const p of deps.stripe().paymentLinks.list({ limit: 100 })) {
+    for (const k of SIZES) if (p.url === LINKS[k]) plinkIds[k] = p.id;
+    if (plinkIds[n]) break;
+  }
+  return plinkIds[n];
+}
 export const newId = () => crypto.randomBytes(16).toString('hex');
 export const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -22,17 +38,18 @@ export function validCfg(c) {
 }
 
 // Convierte una sesión de Stripe PAGADA en un pedido entregable. Idempotente.
+// Solo vale si se pagó EXACTAMENTE el enlace del pack que corresponde al cuestionario.
 // Devuelve el pedido, o null si el pago no está confirmado o no cuadra (revisión manual).
 export async function fulfill(session) {
   if (!session || session.status !== 'complete' || session.payment_status !== 'paid') return null;
-  const md = session.metadata || {};
-  if (md.app !== 'nuvora') return null;
   const existing = await read(`orders/${session.id}`);
   if (existing) return existing;
-  const draftId = md.draftId;
-  if (!/^[a-f0-9]{32}$/.test(draftId || '')) return null;
+  const draftId = session.client_reference_id || '';
+  if (!/^[a-f0-9]{32}$/.test(draftId)) return null;
   const cfg = await read(`drafts/${draftId}`);
-  if (!cfg || cfg.qs.length !== Number(md.count)) return null;
+  if (!cfg) return null;
+  const expected = await plinkId(cfg.qs.length);
+  if (!expected || session.payment_link !== expected) return null;
   const token = newId();
   const order = { token, draftId, n1: cfg.n1, n2: cfg.n2, count: cfg.qs.length };
   await write(`tokens/${token}`, { draftId });
