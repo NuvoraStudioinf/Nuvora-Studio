@@ -32,3 +32,10 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-store"
+
+# Panel privado de pruebas (protegido con contraseña de administrador): nunca indexable ni en caché
+[[headers]]
+  for = "/admin-prueba*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
