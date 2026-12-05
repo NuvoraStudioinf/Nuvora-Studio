@@ -39,3 +39,20 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+
+# Ruta del panel privado de pruebas: https://TU-DOMINIO/admin/prueba (también sigue valiendo /admin-prueba)
+[[redirects]]
+  from = "/admin/prueba"
+  to = "/admin-prueba.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/prueba/"
+  to = "/admin-prueba.html"
+  status = 200
+
+[[headers]]
+  for = "/admin/prueba*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
