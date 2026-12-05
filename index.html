@@ -300,7 +300,7 @@ addEventListener('message',function(e){
  fetch('/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cfg:c.cfg})})
  .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}return{ok:r.ok,j:j,s:r.status}})})
  .then(function(x){
-  if(!x.ok||!x.j.draftId)throw new Error(x.j.error||(x.s===413?'El cuestionario pesa demasiado. Usa menos fotos o más pequeñas.':'No se pudo guardar tu cuestionario. Inténtalo de nuevo.'));
+  if(!x.ok||!x.j.draftId)throw new Error(x.j.error||(x.s===413?'El cuestionario pesa demasiado. Usa menos fotos o más pequeñas.':(x.s===404||x.s===405)?'El servidor de pagos aún no está conectado. Publica la web con la carpeta /api (ver README).':'No se pudo guardar tu cuestionario. Inténtalo de nuevo.'));
   location.href=link+(link.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(x.j.draftId);
  })
  .catch(function(err){tell({nvCheckoutError:err.message||'Error de conexión. Inténtalo de nuevo.'})});
