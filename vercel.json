@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/q/:t", "destination": "/api/quiz?t=:t" }],
+  "functions": { "api/*.js": { "includeFiles": "template.html", "maxDuration": 30 } }
+}
