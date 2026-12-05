@@ -14,3 +14,21 @@
   for = "/api/*"
   [headers.values]
     Cache-Control = "no-store"
+
+# Página de destino tras el pago: https://TU-DOMINIO/gracias?session_id=...
+# Es la misma web: la pantalla "compra completada" se abre sola al leer el código de la dirección.
+[[redirects]]
+  from = "/gracias"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/gracias/"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/gracias*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
