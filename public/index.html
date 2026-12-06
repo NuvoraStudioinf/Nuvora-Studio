@@ -145,6 +145,41 @@ footer{padding:46px 0 60px;text-align:center;color:var(--mut);font-size:.9rem;bo
 .dn .mail{color:var(--accent);text-decoration:underline}
 #dnToast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:210;padding:12px 20px;border-radius:99px;background:rgba(30,18,24,.95);border:1px solid var(--line);color:#fff;font-size:.95rem;transition:.3s}
 #dnToast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Legal + aceptación antes de pagar (Nuvora) ===== */
+#nvc,#nvl{position:fixed;inset:0;display:none}
+#nvc{z-index:240;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(10,6,14,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#nvc.on{display:flex}
+.nvc-box{width:min(540px,100%);max-height:100%;overflow-y:auto;background:rgba(30,18,24,.97);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.nvc-box h2{font-size:clamp(1.6rem,6vw,2rem);line-height:1.15;margin:0 0 8px}
+.nvc-box p{margin:0 0 14px;color:var(--mut);font-size:.95rem}
+.nvc-chk{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.06);cursor:pointer;font-size:.95rem;line-height:1.45}
+.nvc-chk input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#ffb779;cursor:pointer}
+.nvc-chk a{color:var(--accent);text-decoration:underline}
+.nvc-acts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.nvc-acts .cta,.nvc-acts .btn{width:100%}
+.nvc-acts .cta:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#nvl{z-index:250;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#1a0f1f,#120b17)}
+#nvl.on{display:block}
+.nvl-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:rgba(26,15,31,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nvl-tabs{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nvl-tabs::-webkit-scrollbar{display:none}
+.nvl-tabs button{flex:none;font:400 .9rem 'Jost',sans-serif;color:var(--mut);background:transparent;border:1px solid transparent;border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.nvl-tabs button[aria-current="true"]{color:#fff;background:rgba(255,255,255,.12);border-color:var(--line)}
+#nvlX{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer}
+.nvl-body{width:min(780px,100% - 32px);margin:0 auto;padding:26px 0 calc(60px + env(safe-area-inset-bottom,0px));font-size:1rem;line-height:1.6}
+.nvl-body h2{font-size:clamp(1.9rem,6.5vw,2.6rem);line-height:1.1;margin:0 0 6px}
+.nvl-body h3{font-family:'Jost',system-ui,sans-serif;font-weight:500;font-size:1.1rem;margin:26px 0 6px;color:var(--accent)}
+.nvl-body p,.nvl-body li{color:rgba(255,255,255,.86)}
+.nvl-body p{margin:0 0 12px}
+.nvl-body ul,.nvl-body ol{margin:0 0 12px;padding-left:22px}
+.nvl-body li{margin:0 0 6px}
+.nvl-body a{color:var(--accent);text-decoration:underline}
+.nvl-body code{background:rgba(255,255,255,.1);border-radius:6px;padding:1px 6px;font-size:.9em}
+.nvl-body .upd{color:var(--mut);font-size:.88rem}
+.nvl-body table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:.95rem}
+.nvl-body th,.nvl-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.nvl-pend{background:#ffe08a;color:#3a2a00;border-radius:6px;padding:0 6px;font-weight:500}
 </style></head>
 <body>
 <i class="orb" style="width:180px;height:180px;left:-40px;top:22%;--t:9s;--dx:40px;--dy:-50px"></i>
@@ -204,7 +239,242 @@ footer{padding:46px 0 60px;text-align:center;color:var(--mut);font-size:.9rem;bo
 </section>
 </main>
 
-<footer><span class="logo" role="img" aria-label="Nuvora Studio"><i class="lr"></i><i class="ls"></i><i class="ln"></i></span><div>© 2026 Nuvora Studio · Contenido digital</div><div style="margin-top:8px">Contacto: <a href="mailto:nuvorastudioinf@gmail.com" style="color:var(--accent);text-decoration:underline">nuvorastudioinf@gmail.com</a></div></footer>
+<footer><span class="logo" role="img" aria-label="Nuvora Studio"><i class="lr"></i><i class="ls"></i><i class="ln"></i></span><div>© 2026 Nuvora Studio · Contenido digital</div><div style="margin-top:8px"><a href="#aviso-legal" data-lg="aviso-legal" style="color:var(--accent);text-decoration:underline">Aviso legal</a> · <a href="#privacidad" data-lg="privacidad" style="color:var(--accent);text-decoration:underline">Privacidad</a> · <a href="#cookies" data-lg="cookies" style="color:var(--accent);text-decoration:underline">Cookies</a> · <a href="#condiciones" data-lg="condiciones" style="color:var(--accent);text-decoration:underline">Condiciones de compra</a></div><div style="margin-top:8px">Contacto: <a href="mailto:nuvorastudioinf@gmail.com" style="color:var(--accent);text-decoration:underline">nuvorastudioinf@gmail.com</a></div></footer>
+<div id="nvc" role="dialog" aria-modal="true" aria-labelledby="nvcT" aria-hidden="true"><div class="nvc-box"><h2 id="nvcT">Antes de pagar</h2><p>Para continuar al pago necesitamos que aceptes las condiciones.</p><label class="nvc-chk" for="nvcCk"><input type="checkbox" id="nvcCk"><span>He leído y acepto las <a href="#condiciones" data-lg="condiciones">Condiciones de compra</a> y la <a href="#privacidad" data-lg="privacidad">Política de privacidad</a>. Solicito que la entrega del contenido digital comience de inmediato y reconozco que, una vez entregado, pierdo mi derecho de desistimiento.</span></label><div class="nvc-acts"><button type="button" class="cta" id="nvcGo" disabled>Continuar al pago</button><button type="button" class="btn" id="nvcNo">Volver</button></div></div></div><div id="nvl" role="dialog" aria-modal="true" aria-label="Información legal" aria-hidden="true"><div class="nvl-top"><div class="nvl-tabs"><button type="button" data-lg="aviso-legal">Aviso legal</button><button type="button" data-lg="privacidad">Privacidad</button><button type="button" data-lg="cookies">Cookies</button><button type="button" data-lg="condiciones">Condiciones de compra</button></div><button type="button" id="nvlX" aria-label="Cerrar">✕</button></div><div class="nvl-body"><article id="nvl-aviso-legal" hidden>
+<h2>Aviso legal</h2>
+<p class="upd">Última actualización: diciembre de 2026</p>
+
+<h3>1. Datos del titular</h3>
+<p>En cumplimiento del artículo 10 de la Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico (LSSI):</p>
+<ul>
+<li><b>Titular:</b> Oriol García Soriano</li>
+<li><b>NIF:</b> <span data-nv="nif"></span></li>
+<li><b>Domicilio:</b> <span data-nv="domicilio"></span></li>
+<li><b>Correo electrónico de contacto:</b> <a href="mailto:nuvorastudioinf@gmail.com">nuvorastudioinf@gmail.com</a></li>
+<li><b>Sitio web:</b> nuvorastudio.online</li>
+<li><b>Actividad:</b> venta de productos digitales diseñados y creados por el titular, entre ellos un cuestionario de pareja personalizable.</li>
+</ul>
+
+<h3>2. Objeto y condiciones de uso</h3>
+<p>Este sitio web ofrece información y venta de productos digitales. Al usarlo, aceptas este aviso legal. Te comprometes a usar la web de forma lícita, sin dañar su funcionamiento ni intentar acceder a contenidos que no te correspondan.</p>
+
+<h3>3. Propiedad intelectual e industrial</h3>
+<p>Los textos, diseños, imágenes, código y demás elementos de la web y de los productos son obra del titular o se usan con la debida autorización, y están protegidos por la normativa de propiedad intelectual. No está permitida su reproducción, distribución o transformación sin autorización, salvo el uso personal que permiten las condiciones de compra.</p>
+
+<h3>4. Contenido aportado por los usuarios</h3>
+<p>El usuario es responsable de los textos, fotos y datos que incluye en su cuestionario. Debe tener derecho a usarlos y no puede incluir contenido ilícito, que vulnere derechos de terceros o que sea ofensivo, discriminatorio o dañino.</p>
+
+<h3>5. Responsabilidad</h3>
+<p>Procuramos que la información de la web sea correcta y que el servicio esté disponible, pero no garantizamos la ausencia de errores ni de interrupciones. Esto no limita los derechos que la ley reconoce a los consumidores.</p>
+
+<h3>6. Enlaces a terceros</h3>
+<p>La web puede enlazar a servicios de terceros, como Stripe para el pago. No somos responsables de sus contenidos ni de sus políticas.</p>
+
+<h3>7. Protección de datos y cookies</h3>
+<p>Consulta la <a href="#privacidad" data-lg="privacidad">Política de privacidad</a> y la <a href="#cookies" data-lg="cookies">Política de cookies</a>.</p>
+
+<h3>8. Legislación aplicable</h3>
+<p>Este aviso se rige por la legislación española. Si eres consumidor, se respetan los derechos imperativos que te reconozca la ley de tu lugar de residencia.</p>
+</article><article id="nvl-privacidad" hidden>
+<h2>Política de privacidad</h2>
+<p class="upd">Última actualización: diciembre de 2026</p>
+
+<h3>1. Responsable del tratamiento</h3>
+<ul>
+<li><b>Titular:</b> Oriol García Soriano</li>
+<li><b>NIF:</b> <span data-nv="nif"></span></li>
+<li><b>Domicilio:</b> <span data-nv="domicilio"></span></li>
+<li><b>Correo electrónico:</b> <a href="mailto:nuvorastudioinf@gmail.com">nuvorastudioinf@gmail.com</a></li>
+<li><b>Sitio web:</b> nuvorastudio.online</li>
+</ul>
+
+<h3>2. Qué datos tratamos y de dónde proceden</h3>
+<p><b>a) Datos de navegación.</b> Al visitar la web, el servicio de alojamiento (Netlify) puede registrar datos técnicos como tu dirección IP. Además, la web carga tipografías desde Google Fonts, lo que envía tu dirección IP a Google.</p>
+<p><b>b) Datos de la compra.</b> El pago se realiza en la página de Stripe, que recoge los datos que se te piden al pagar (nombre, correo electrónico y teléfono) y los datos de pago. Nuvora Studio no ve ni guarda los datos de tu tarjeta. Nuestra web tampoco guarda tu nombre, correo ni teléfono: esos datos permanecen en Stripe y nosotros podemos consultarlos en nuestro panel de Stripe.</p>
+<p><b>c) Contenido de tu cuestionario.</b> Para crear tu producto guardamos el contenido que introduces: los nombres de las dos personas, el título, la foto de portada, las fechas importantes y, de cada pregunta, su texto, opciones, respuestas correctas, pistas y fotos opcionales. Este contenido se guarda en el servicio de almacenamiento de Netlify (Netlify Blobs). Se guarda en el momento en que aceptas las condiciones y continúas al pago, por lo que también se conserva si finalmente no completas la compra.</p>
+<p><b>d) Datos de terceros.</b> Si incluyes datos o fotos de otra persona (por ejemplo, tu pareja), declaras que tienes derecho a usarlos y que has informado a esa persona cuando sea necesario.</p>
+<p><b>e) Identificadores técnicos del pedido.</b> Para vincular tu pago con tu cuestionario generamos un identificador de borrador, un código de pedido y un enlace privado con un código aleatorio. Cualquiera que tenga ese enlace puede abrir tu cuestionario. Tu navegador guarda además una entrada técnica llamada <code>nv_pending</code> (ver la Política de cookies).</p>
+<p><b>f) Respuestas de quien abre el cuestionario.</b> El cuestionario entregado funciona en el navegador de quien lo abre y no envía sus respuestas a Nuvora Studio.</p>
+<p><b>g) Comunicaciones.</b> Si nos escribes por correo, tratamos tu correo electrónico y el contenido de tu mensaje.</p>
+
+<h3>3. Para qué usamos tus datos y con qué base jurídica</h3>
+<ul>
+<li>Gestionar tu compra, crear tu cuestionario y entregártelo: ejecución del contrato (art. 6.1.b RGPD).</li>
+<li>Atender consultas, incidencias y reembolsos, y comunicarnos contigo sobre tu pedido, incluido el teléfono que facilites: ejecución del contrato (art. 6.1.b).</li>
+<li>Cumplir las obligaciones legales que resulten aplicables, por ejemplo fiscales o contables: obligación legal (art. 6.1.c).</li>
+<li>Seguridad de la web y prevención del fraude: interés legítimo (art. 6.1.f).</li>
+</ul>
+<p>No tomamos decisiones automatizadas que produzcan efectos jurídicos sobre ti. No vendemos tus datos.</p>
+
+<h3>4. Cuánto tiempo conservamos tus datos</h3>
+<ul>
+<li><b>Contenido del cuestionario, pedidos y enlaces privados:</b> hasta que solicites su supresión. Actualmente no existe eliminación automática.</li>
+<li><b>Datos de pago y de cliente en Stripe:</b> según las condiciones de Stripe y las obligaciones legales aplicables.</li>
+<li><b>Entrada <code>nv_pending</code> del navegador:</b> hasta que se complete la entrega o la borres. Se deja de usar pasados 7 días.</li>
+<li>Cuando exista una obligación legal, conservaremos los datos bloqueados durante los plazos de prescripción de posibles responsabilidades.</li>
+</ul>
+
+<h3>5. Destinatarios</h3>
+<ul>
+<li><b>Netlify, Inc.</b> (EE. UU.): alojamiento de la web, ejecución de las funciones del sitio y almacenamiento del contenido de los cuestionarios.</li>
+<li><b>Stripe</b> (grupo Stripe, con entidades en Irlanda y EE. UU.): procesamiento del pago. Más información en su Centro de privacidad (stripe.com/privacy-center).</li>
+<li><b>Google</b> (Google Fonts): suministro de tipografías al abrir la web y el cuestionario.</li>
+<li><b>Gmail:</b> gestión de las comunicaciones por correo.</li>
+<li><b>Autoridades</b>, cuando exista obligación legal.</li>
+</ul>
+
+<h3>6. Transferencias internacionales</h3>
+<p>Netlify, Stripe y Google pueden tratar datos fuera del Espacio Económico Europeo, en particular en EE. UU. Estas transferencias se apoyan en los mecanismos que cada proveedor declara en sus documentos, como las cláusulas contractuales tipo o el Marco de Privacidad de Datos UE-EE. UU. Según la información de Stripe, sus transferencias desde el EEE se amparan en ese Marco y en las cláusulas contractuales tipo.</p>
+
+<h3>7. Tus derechos</h3>
+<p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a href="mailto:nuvorastudioinf@gmail.com">nuvorastudioinf@gmail.com</a>. Responderemos en el plazo de un mes, ampliable en los casos que prevé la ley. Para localizar tu cuestionario necesitaremos el <b>enlace privado o el código de tu compra</b>, porque el contenido no está asociado a tu correo. Si consideras que no tratamos tus datos correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+
+<h3>8. Menores</h3>
+<p>Si eres menor de 14 años, necesitas la autorización de tus padres o tutores para facilitarnos datos personales y para comprar.</p>
+
+<h3>9. Seguridad</h3>
+<p>La web usa conexión cifrada y los enlaces privados llevan un código aleatorio difícil de adivinar. Ningún sistema es infalible, por lo que no podemos garantizar una seguridad absoluta. Si te preocupa que otra persona tenga tu enlace, escríbenos.</p>
+
+<h3>10. Cambios en esta política</h3>
+<p>Podemos actualizar esta política. La versión vigente es la publicada en esta página.</p>
+</article><article id="nvl-cookies" hidden>
+<h2>Política de cookies</h2>
+<p class="upd">Última actualización: diciembre de 2026</p>
+
+<h3>1. Qué son</h3>
+<p>Las cookies y tecnologías similares (como el almacenamiento local del navegador) son pequeños archivos o datos que se guardan en tu dispositivo.</p>
+
+<h3>2. Qué usamos en esta web</h3>
+<p>Esta web <b>no usa cookies de analítica ni de publicidad</b>, ni Google Analytics, ni píxeles publicitarios, ni otras herramientas de seguimiento. El código de la web no crea cookies propias.</p>
+<p>Sí usamos una entrada de <b>almacenamiento local</b> (<code>localStorage</code>) de carácter técnico:</p>
+<table>
+<tr><th>Nombre</th><th>Finalidad</th><th>Duración</th></tr>
+<tr><td><code>nv_pending</code></td><td>Recordar el borrador de tu cuestionario mientras pagas en Stripe, para poder entregártelo al volver.</td><td>Se elimina al completarse la entrega. Si no se completa, se deja de usar pasados 7 días y permanece hasta que la borres.</td></tr>
+</table>
+<p>Este almacenamiento es necesario para prestarte el servicio que solicitas, por lo que, conforme a la normativa, no requiere tu consentimiento previo.</p>
+
+<h3>3. Servicios de terceros</h3>
+<ul>
+<li><b>Stripe:</b> el pago se realiza en una página de Stripe, que puede usar sus propias cookies. Consulta su política en stripe.com.</li>
+<li><b>Google Fonts:</b> al abrir la web se descargan las tipografías desde Google, lo que implica enviar tu dirección IP.</li>
+<li><b>Netlify:</b> puede registrar datos técnicos de la conexión.</li>
+</ul>
+
+<h3>4. Cómo borrarlas o bloquearlas</h3>
+<p>Puedes eliminar el almacenamiento local y las cookies desde los ajustes de tu navegador. Si borras <code>nv_pending</code> antes de completar la entrega, tendrás que usar el código de tu compra para recuperar tu cuestionario.</p>
+
+<h3>5. Cambios</h3>
+<p>Si añadimos herramientas de analítica o publicidad, actualizaremos esta política y pediremos tu consentimiento cuando corresponda.</p>
+</article><article id="nvl-condiciones" hidden>
+<h2>Condiciones de compra</h2>
+<p class="upd">Última actualización: diciembre de 2026</p>
+
+<h3>1. Vendedor</h3>
+<p>Oriol García Soriano, NIF <span data-nv="nif"></span>, domicilio <span data-nv="domicilio"></span>, correo <a href="mailto:nuvorastudioinf@gmail.com">nuvorastudioinf@gmail.com</a>. Sitio web: nuvorastudio.online.</p>
+
+<h3>2. Producto</h3>
+<p>El producto actualmente disponible es el <b>Cuestionario de pareja</b>: un contenido digital personalizable que se entrega como archivo descargable y como enlace privado. Se ofrece en packs de 5, 10, 20 y 30 preguntas. No incluye soporte físico.</p>
+
+<h3>3. Precios</h3>
+<table>
+<tr><th>Pack</th><th>Precio</th></tr>
+<tr><td>5 preguntas</td><td>2,99 €</td></tr>
+<tr><td>10 preguntas</td><td>4,99 €</td></tr>
+<tr><td>20 preguntas</td><td>7,99 €</td></tr>
+<tr><td>30 preguntas</td><td>9,99 €</td></tr>
+</table>
+<p>Los precios están expresados en euros y son los indicados en la web en el momento de la compra.</p>
+
+<h3>4. Proceso de compra</h3>
+<ol>
+<li>Personalizas tu cuestionario en la web.</li>
+<li>Pulsas «Pagar», aceptas estas condiciones y la política de privacidad, y eres redirigido a la página segura de Stripe.</li>
+<li>Pagas en Stripe.</li>
+<li>Al volver a la web, tras confirmarse el pago, aparece la pantalla de compra completada con el botón de descarga y el enlace privado.</li>
+</ol>
+<p><b>La entrega no se envía por correo.</b> Guarda esa página en favoritos o anota el enlace privado y el código de tu compra. Si los pierdes, escríbenos.</p>
+
+<h3>5. Pago</h3>
+<p>El pago se procesa mediante Stripe. Nuvora Studio no recibe ni guarda los datos de tu tarjeta.</p>
+
+<h3>6. Entrega y reembolso por no entrega</h3>
+<p>La entrega es inmediata una vez confirmado el pago. Si no recibes tu cuestionario, escríbenos a <a href="mailto:nuvorastudioinf@gmail.com">nuvorastudioinf@gmail.com</a> con el código de tu compra. Si no podemos entregártelo, <b>te devolvemos el 100 % del importe</b> a través de Stripe.</p>
+
+<h3>7. Derecho de desistimiento</h3>
+<p>La normativa de consumidores reconoce un plazo de desistimiento de 14 días, con excepciones. No existe este derecho en los contenidos digitales sin soporte material cuando la ejecución ha comenzado con tu consentimiento previo expreso y el reconocimiento de que pierdes el derecho de desistimiento, ni en los productos confeccionados según tus especificaciones.</p>
+<p>Al marcar la casilla de aceptación antes de pagar, <b>solicitas que la entrega comience de inmediato y reconoces que, una vez entregado el cuestionario, pierdes el derecho de desistimiento.</b></p>
+
+<h3>8. Contenido que aportas</h3>
+<p>Eres responsable de los textos, fotos y datos que incluyes. Declaras tener derecho a usarlos, incluidos los de terceros, y que no son ilícitos. Podemos negarnos a entregar o dejar de ofrecer un cuestionario con contenido ilícito, reembolsando el importe cuando corresponda.</p>
+
+<h3>9. Licencia de uso</h3>
+<p>La compra te da una licencia de uso <b>personal y no comercial</b> del cuestionario. Puedes compartir el enlace privado con quien quieras para que lo responda. No puedes revender ni redistribuir el producto como propio.</p>
+
+<h3>10. Capacidad</h3>
+<p>Declaras tener capacidad legal para contratar. Si eres menor de edad, debes contar con la autorización de tus padres o tutores.</p>
+
+<h3>11. Garantía y responsabilidad</h3>
+<p>Se aplican las garantías legales que correspondan a los contenidos digitales. No respondemos de los daños derivados de un uso indebido del producto, de la pérdida de tu enlace ni de interrupciones ajenas a nuestro control, en la medida en que la ley lo permita y sin afectar a tus derechos como consumidor.</p>
+
+<h3>12. Protección de datos</h3>
+<p>El tratamiento de tus datos se explica en la <a href="#privacidad" data-lg="privacidad">Política de privacidad</a>.</p>
+
+<h3>13. Atención al cliente</h3>
+<p>Puedes escribirnos a <a href="mailto:nuvorastudioinf@gmail.com">nuvorastudioinf@gmail.com</a>.</p>
+
+<h3>14. Ley aplicable</h3>
+<p>Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos imperativos del consumidor según la ley de su residencia. Las condiciones aplicables son las vigentes en el momento de tu compra.</p>
+</article></div></div>
+<script>
+/* NUVORA · Datos del titular que se muestran en los textos legales. Rellena SOLO estos dos valores entre comillas. */
+var NV_LEGAL={nif:'',domicilio:''};
+</script>
+<script>
+/* NUVORA · Textos legales y casilla de aceptación antes de pagar. No toca el pago: solo decide si se continúa. */
+(function(){
+var ids=['privacidad','aviso-legal','cookies','condiciones'];
+var L=document.getElementById('nvl'),C=document.getElementById('nvc');
+if(!L||!C)return;
+var ck=document.getElementById('nvcCk'),go=document.getElementById('nvcGo'),no=document.getElementById('nvcNo'),pend=null,lastFocus=null;
+var NL=(typeof NV_LEGAL==='object'&&NV_LEGAL)||{};
+Array.prototype.forEach.call(document.querySelectorAll('[data-nv]'),function(el){
+ var v=NL[el.getAttribute('data-nv')];
+ if(typeof v==='string'&&v.trim()){el.textContent=v.trim()}else{el.textContent='[completar antes de publicar]';el.className='nvl-pend'}});
+function lock(){document.body.style.overflow='hidden'}
+function unlock(){if(!L.classList.contains('on')&&!C.classList.contains('on'))document.body.style.overflow=''}
+function showL(id){
+ if(ids.indexOf(id)<0)return;
+ ids.forEach(function(x){var a=document.getElementById('nvl-'+x);if(a)a.hidden=(x!==id)});
+ Array.prototype.forEach.call(L.querySelectorAll('.nvl-tabs button'),function(b){b.setAttribute('aria-current',b.getAttribute('data-lg')===id?'true':'false')});
+ L.classList.add('on');L.setAttribute('aria-hidden','false');lock();L.scrollTop=0;
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ var x=document.getElementById('nvlX');if(x)x.focus()}
+function hideL(){
+ L.classList.remove('on');L.setAttribute('aria-hidden','true');
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ unlock();
+ if(C.classList.contains('on')){ck.focus()}}
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('[data-lg]'):null;if(!a)return;
+ e.preventDefault();showL(a.getAttribute('data-lg'))});
+document.getElementById('nvlX').onclick=hideL;
+addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(ids.indexOf(h)>=0)showL(h)});
+(function(){var h=location.hash.replace('#','');if(ids.indexOf(h)>=0)showL(h)})();
+function closeC(){C.classList.remove('on');C.setAttribute('aria-hidden','true');unlock()}
+ck.onchange=function(){go.disabled=!ck.checked};
+go.onclick=function(){if(!ck.checked)return;var p=pend;pend=null;closeC();if(p&&p.ok)p.ok()};
+no.onclick=function(){var p=pend;pend=null;closeC();if(p&&p.no)p.no()};
+addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ if(L.classList.contains('on')){hideL();return}
+ if(C.classList.contains('on'))no.onclick()});
+window.nvAskConsent=function(onOk,onNo){
+ if(C.classList.contains('on'))return;
+ pend={ok:onOk,no:onNo};ck.checked=false;go.disabled=true;
+ C.classList.add('on');C.setAttribute('aria-hidden','false');lock();ck.focus()};
+})();
+</script>
+
 
 <div id="done" role="dialog" aria-modal="true" aria-labelledby="dnT" aria-hidden="true">
 <div class="dn">
@@ -295,23 +565,30 @@ function tell(m){try{fr.contentWindow.postMessage(m,'*')}catch(e){}}
 addEventListener('message',function(e){
  var d=e.data;if(e.source!==fr.contentWindow||!d||!d.nvCheckout)return;
  var c=d.nvCheckout;if(!c.cfg){tell({nvCheckoutError:'Cuestionario no válido.'});return}
+ if(typeof window.nvAskConsent!=='function'){tell({nvCheckoutError:'No se pudo mostrar la aceptación de condiciones. Recarga la página e inténtalo de nuevo.'});return}
+ window.nvAskConsent(function(){
  fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cfg:c.cfg})})
  .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(_){}return{ok:r.ok,j:j,s:r.status}})})
  .then(function(x){
   if(!x.ok||typeof x.j.url!=='string'||x.j.url.indexOf('https://buy.stripe.com/')!==0)throw new Error(x.j.error||(x.s===413?'El cuestionario pesa demasiado. Usa menos fotos o más pequeñas.':(x.s===404||x.s===405)?'El servidor de pagos aún no está conectado. Despliega la web en Netlify (ver README).':'No se pudo iniciar el pago. Inténtalo de nuevo.'));
+  try{localStorage.setItem('nv_pending',JSON.stringify({id:x.j.draftId,t:Date.now()}))}catch(e){}
   location.href=x.j.url})
  .catch(function(err){tell({nvCheckoutError:err.message||'Error de conexión. Inténtalo de nuevo.'})});
+ },function(){tell({nvCheckoutReset:true})});
 });
 addEventListener('pageshow',function(e){if(e.persisted)tell({nvCheckoutReset:true})});
 })();
 </script>
 <script>
-/* NUVORA · 2) Pantalla "compra completada". Solo se muestra al volver de Stripe (?session_id=...).
-   Los botones aparecen únicamente cuando el servidor confirma que el webhook de Stripe validó el pago. */
+/* NUVORA · 2) Pantalla "compra completada". Se muestra al volver de Stripe (?session_id=...) o, si el cliente vuelve a la web por otro camino,
+   al reconocer en este navegador un pago ya confirmado. Los botones aparecen únicamente cuando el servidor confirma el pago con Stripe. */
 (function(){
-var m=/[?&]session_id=([^&#]+)/.exec(location.search);if(!m)return;
-var sid;try{sid=decodeURIComponent(m[1])}catch(e){return}
-if(!/^cs_(test|live)_[A-Za-z0-9]{8,200}$/.test(sid))return;
+var m=/[?&]session_id=([^&#]+)/.exec(location.search),key=null,code='',silent=false,shown=false;
+if(m){var sid;try{sid=decodeURIComponent(m[1])}catch(e){return}
+ if(!/^cs_(test|live)_[A-Za-z0-9]{8,200}$/.test(sid))return;key='session_id='+encodeURIComponent(sid);code=sid}
+else{var pd=null;try{pd=JSON.parse(localStorage.getItem('nv_pending')||'null')}catch(e){}
+ if(pd&&typeof pd.id==='string'&&/^[a-f0-9]{32}$/.test(pd.id)&&Date.now()-pd.t<6048e5){key='draft='+pd.id;code=pd.id;silent=true}}
+if(!key)return;
 var box=document.getElementById('done');if(!box)return;
 function $(i){return document.getElementById(i)}
 function view(w){['dnWait','dnOk','dnErr','dnRev'].forEach(function(x){$(x).hidden=(x!==w)})}
@@ -319,10 +596,9 @@ function toast(t){var el=$('dnToast');el.textContent=t;el.classList.add('on');cl
 function copy(txt){
  function fallback(){var i=$('dnLink');i.focus();i.select();i.setSelectionRange(0,99999);var ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'Enlace copiado ✓':'Mantén pulsado el enlace para copiarlo')}
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast('Enlace copiado ✓')},fallback);else fallback()}
-box.classList.add('on');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-view('dnWait');
-$('dnCode1').textContent=sid;$('dnCode2').textContent=sid;
+function openBox(){if(shown)return;shown=true;box.classList.add('on');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('dnCode1').textContent=code;$('dnCode2').textContent=code}
 function ok(o){
+ openBox();try{localStorage.removeItem('nv_pending')}catch(e){}
  $('dnSub').textContent='Cuestionario de '+o.n1+' y '+o.n2+' · '+o.count+' preguntas';
  $('dnDl').href=o.downloadUrl;$('dnLink').value=o.shareUrl;
  $('dnLink').onclick=function(){this.select()};
@@ -330,18 +606,21 @@ function ok(o){
   if(navigator.share){navigator.share({title:'Cuestionario de '+o.n1+' y '+o.n2,text:'Hecho con cariño en Nuvora Studio 💙',url:o.shareUrl}).catch(function(e){if(e&&e.name!=='AbortError')copy(o.shareUrl)})}
   else copy(o.shareUrl)};
  view('dnOk');box.scrollTop=0;$('dnT').focus()}
-var tries=0;
-function next(){if(++tries>=45){view('dnErr');return}setTimeout(poll,2000)}
+if(!silent){openBox();view('dnWait')}
+var tries=0,busy=false;
+function next(){if(silent)return;if(++tries>=45){view('dnErr');return}setTimeout(poll,2000)}
 function poll(){
- fetch('/api/order?session_id='+encodeURIComponent(sid),{cache:'no-store'})
+ if(busy)return;busy=true;
+ fetch('/api/order?'+key,{cache:'no-store'})
  .then(function(r){return r.json()})
- .then(function(o){
+ .then(function(o){busy=false;
   if(o.status==='paid')return ok(o);
-  if(o.status==='review')return view('dnRev');
-  if(o.status==='invalid')return view('dnErr');
+  if(o.status==='review'){openBox();return view('dnRev')}
+  if(o.status==='invalid'){if(!silent)view('dnErr');return}
   next()})
- .catch(next)}
+ .catch(function(){busy=false;next()})}
 poll();
+if(silent){var re=function(){if(!shown)poll()};document.addEventListener('visibilitychange',function(){if(!document.hidden)re()});addEventListener('pageshow',re)}
 })();
 </script>
 </body></html>

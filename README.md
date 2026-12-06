@@ -1,32 +1,25 @@
-# Nuvora Studio · pago con Stripe (Netlify)
+# Nuvora Studio · Netlify + Stripe
 
-Usa tus 4 enlaces de pago de Stripe (5, 10, 20 y 30 preguntas). El archivo no se puede descargar hasta que Stripe confirma el pago.
+Cuestionario digital personalizable para parejas (packs de 5, 10, 20 y 30 preguntas) con pago por Stripe Payment Links y entrega automática.
+Guía completa de despliegue: `docs/GUIA-DESPLIEGUE.md`. Informe de la auditoría: `docs/INFORME.md`.
 
-## Cómo funciona
-1. La persona crea su cuestionario y pulsa **Pagar**. El servidor lo guarda como borrador privado y la lleva al enlace de Stripe de su pack.
-2. Tras pagar, Stripe la devuelve a `https://TU-WEB/?session_id=...`.
-3. La web pregunta al servidor, que consulta a Stripe. **Solo si el pago está confirmado y es del enlace del pack correcto** aparecen los botones de descarga y compartir.
-4. El archivo HTML y el enlace para compartir (`/q/...`) funcionan siempre, sin volver a pagar.
-Sin pago confirmado no existe ni la descarga ni el enlace.
+## Estructura
+```
+public/index.html            Web + cuestionario (la plantilla va incrustada en el bloque "appdata")
+public/admin-prueba.html     Panel privado del modo de prueba (/admin/prueba)
+netlify/functions/           checkout, order, webhook, download, q, admin-test
+netlify/lib/core.mjs         Lógica común (enlaces de pago, verificación con Stripe, entrega)
+scripts/make-template.mjs    Se ejecuta en cada despliegue: extrae la plantilla de public/index.html
+netlify.toml                 Configuración de Netlify (Node 22)
+```
+`netlify/lib/template.mjs` se genera solo en el despliegue; no hace falta subirlo.
 
-## Variables de entorno (Netlify → Site configuration → Environment variables)
-| Variable | Valor |
-|---|---|
-| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys → Secret key (`sk_live_…`) |
-| `STRIPE_WEBHOOK_SECRET` | Signing secret del webhook (`whsec_…`, paso 5) |
+## Variables de entorno (Netlify)
+| Variable | Obligatoria | Valor |
+|---|---|---|
+| `STRIPE_SECRET_KEY` | Sí | Secret key de Stripe (`sk_live_…`) |
+| `STRIPE_WEBHOOK_SECRET` | Sí | Signing secret del webhook (`whsec_…`) |
+| `ADMIN_PASSWORD` | Solo si quieres el modo de prueba | Mínimo 10 caracteres. Si no existe, el modo de prueba queda apagado |
 
-## Puesta en marcha
-1. Sube TODO el contenido de esta carpeta a un repositorio de GitHub.
-2. Netlify → Add new site → Import an existing project → elige el repositorio → Deploy (no cambies nada, `netlify.toml` lo configura). Te dará una dirección tipo `https://nuvora.netlify.app`.
-3. En **cada uno de los 4 Payment Links** (Stripe → Payment Links → Editar → After payment): elige *Don't show confirmation page* y pon como URL
-   `https://TU-WEB.netlify.app/?session_id={CHECKOUT_SESSION_ID}` (deja `{CHECKOUT_SESSION_ID}` tal cual). Guarda los 4.
-4. Netlify → Environment variables: crea `STRIPE_SECRET_KEY`.
-5. Stripe → Developers → Webhooks → Add endpoint. URL: `https://TU-WEB.netlify.app/api/webhook`. Eventos: `checkout.session.completed` y `checkout.session.async_payment_succeeded`. Copia el Signing secret en `STRIPE_WEBHOOK_SECRET` (Netlify).
-6. Netlify → Deploys → Trigger deploy → **Deploy site** (para que lea las variables).
-7. Prueba: crea un cuestionario, paga el pack más barato (2,99 €), comprueba que salen los botones y abre el enlace compartido en incógnito. Después devuelve el pago desde Stripe.
-
-## Notas
-- Los enlaces de pago están en `netlify/lib/core.mjs` (`LINKS`). Si creas enlaces nuevos, cámbialos ahí.
-- Los borradores se guardan en Netlify Blobs (sin configuración). No los borres: los cuestionarios pagados dependen de ellos.
-- En iPhone el archivo se guarda en la app Archivos; el enlace para compartir es lo más cómodo en móvil.
-- Si editas el cuestionario dentro de `public/index.html`, cada despliegue regenera la plantilla solo.
+## Enlaces de pago
+Están en `netlify/lib/core.mjs` (`LINKS`). Si creas enlaces nuevos en Stripe, cámbialos ahí.

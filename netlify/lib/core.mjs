@@ -50,10 +50,13 @@ export async function fulfill(session) {
   if (!cfg) return null;
   const expected = await plinkId(cfg.qs.length);
   if (!expected || session.payment_link !== expected) return null;
-  const token = newId();
+  // Token determinista por sesión de pago: si el webhook y la web llegan a la vez, ambos obtienen el MISMO enlace
+  // (no se crean entregas duplicadas). Sin la clave secreta de Stripe nadie puede calcularlo.
+  const token = crypto.createHmac('sha256', process.env.STRIPE_SECRET_KEY || '').update('token:' + session.id).digest('hex').slice(0, 32);
   const order = { token, draftId, n1: cfg.n1, n2: cfg.n2, count: cfg.qs.length };
   await write(`tokens/${token}`, { draftId });
   await write(`orders/${session.id}`, order);
+  await write(`byDraft/${draftId}`, order);
   return order;
 }
 
@@ -61,4 +64,15 @@ export function buildHtml(cfg) {
   const data = JSON.stringify(cfg).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   return TEMPLATE.replace('<script id="cfg" type="application/json">null</script>',
     () => `<script id="cfg" type="application/json">${data}</script>`);
+}
+
+// Devuelve el cuestionario de un enlace (token) SOLO si ese token existe, es decir, si lo creó un pago confirmado
+// (fulfill) o el administrador (modo de prueba). Sin token válido no hay forma de obtener el archivo.
+export async function htmlForToken(token) {
+  if (!/^[a-f0-9]{32}$/.test(token || '')) return null;
+  const t = await read(`tokens/${token}`);
+  if (!t || !t.draftId) return null;
+  const cfg = await read(`drafts/${t.draftId}`);
+  if (!cfg) return null;
+  return { html: buildHtml(cfg), cfg };
 }

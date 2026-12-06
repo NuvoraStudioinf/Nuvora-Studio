@@ -13,6 +13,6 @@ export default async (req) => {
   try { await write(`drafts/${id}`, cfg); }
   catch (e) { console.error('draft error', e && e.message); return json({ error: 'No se pudo guardar tu cuestionario. Inténtalo de nuevo.' }, 502); }
   const link = LINKS[cfg.qs.length];
-  return json({ url: `${link}?client_reference_id=${id}` });
+  return json({ url: `${link}?client_reference_id=${id}`, draftId: id });
 };
 export const config = { path: '/api/checkout' };
