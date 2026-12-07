@@ -60,7 +60,7 @@ button:disabled{opacity:.6;cursor:wait}
   <input id="rLink" readonly>
   <button class="sec" id="rCopy" type="button">Copiar enlace</button>
   <a class="btn sec" id="rOpen" href="#" target="_blank" rel="noopener">3 · Abrirlo y responderlo como tu pareja</a>
-  <a class="btn sec" id="rDl" href="#">Descargar el archivo</a>
+  <a class="btn sec" id="rRec" href="#" target="_blank" rel="noopener">4 · Comprobar la recuperación del pedido (?draft=)</a>
   <p class="warn">Para comprobarlo como lo vería tu pareja, abre el enlace en otro móvil o en una ventana de incógnito.</p>
 </section>
 </main>
@@ -94,7 +94,7 @@ $('go').onclick=function(){
   api({action:'create',cfg:{n1:a,n2:b,title:$('ttl').value.trim()||'Prueba',cover:null,dates:[{l:'Fecha de la prueba',v:iso}],qs:sample(N,a,b)}})
   .then(function(x){$('go').disabled=false;
     if(x.s===200&&x.j.ok){$('msg').textContent='';
-      $('rDone').href=x.j.doneUrl;$('rLink').value=x.j.shareUrl;$('rOpen').href=x.j.shareUrl;$('rDl').href=x.j.downloadUrl;
+      $('rDone').href=x.j.doneUrl;$('rLink').value=x.j.shareUrl;$('rOpen').href=x.j.shareUrl;$('rRec').href=x.j.recoverUrl;
       $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(x.s===401||x.s===404||x.s===429){pw='';$('panel').hidden=true;$('result').hidden=true;$('login').hidden=false;$('loginMsg').className='msg err';$('loginMsg').textContent=x.j.error||'Vuelve a entrar.';return}
     $('msg').className='msg err';$('msg').textContent=x.j.error||'No se pudo crear la prueba.'})

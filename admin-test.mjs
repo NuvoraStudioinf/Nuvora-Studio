@@ -3,7 +3,7 @@ import { SIZES, newId, validCfg, read, write, json } from '../lib/core.mjs';
 
 // MODO DE PRUEBA PRIVADO (solo administrador)
 // Simula un pago confirmado SIN Stripe y SIN cobrar, para comprobar la entrega completa:
-// cuestionario personalizado, enlace privado para compartir y descarga.
+// cuestionario personalizado y enlace privado para compartir.
 //
 // Garantías de seguridad:
 //  · Necesita la variable ADMIN_PASSWORD (mínimo 10 caracteres). Si no existe, este endpoint está apagado (404).
@@ -84,6 +84,7 @@ export default async (req, context) => {
     await write(`drafts/${draftId}`, cfg);
     await write(`tokens/${token}`, { draftId, test: true });
     await write(`orders/${sid}`, order);
+    await write(`byDraft/${draftId}`, order); // mismo registro que usa la recuperación con ?draft=
   } catch (e) {
     console.error('admin-test error', e && e.message);
     return json({ error: 'No se pudo guardar la prueba. Inténtalo de nuevo.' }, 502);
@@ -92,8 +93,8 @@ export default async (req, context) => {
   return json({
     ok: true, count: order.count, n1: cfg.n1, n2: cfg.n2,
     doneUrl: `${origin}/?session_id=${sid}`,
-    shareUrl: `${origin}/q/${token}`,
-    downloadUrl: `${origin}/api/download/${token}`
+    recoverUrl: `${origin}/api/order?draft=${draftId}`,
+    shareUrl: `${origin}/q/${token}`
   });
 };
 export const config = { path: '/api/admin-test' };
