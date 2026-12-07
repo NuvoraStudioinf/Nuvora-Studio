@@ -93,9 +93,11 @@ $('go').onclick=function(){
   $('go').disabled=true;$('msg').className='msg';$('msg').textContent='Simulando pago…';
   api({action:'create',cfg:{n1:a,n2:b,title:$('ttl').value.trim()||'Prueba',cover:null,dates:[{l:'Fecha de la prueba',v:iso}],qs:sample(N,a,b)}})
   .then(function(x){$('go').disabled=false;
-    if(x.s===200&&x.j.ok){$('msg').textContent='';
+    if(x.s===200&&x.j.ok){
       $('rDone').href=x.j.doneUrl;$('rLink').value=x.j.shareUrl;$('rOpen').href=x.j.shareUrl;$('rRec').href=x.j.recoverUrl;
-      $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});return}
+      $('msg').className='msg ok';$('msg').textContent='✓ Pago simulado confirmado. Abriendo tu compra…';
+      setTimeout(function(){window.location.href=x.j.doneUrl},600);
+      setTimeout(function(){$('msg').textContent='';$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'})},5000);return}
     if(x.s===401||x.s===404||x.s===429){pw='';$('panel').hidden=true;$('result').hidden=true;$('login').hidden=false;$('loginMsg').className='msg err';$('loginMsg').textContent=x.j.error||'Vuelve a entrar.';return}
     $('msg').className='msg err';$('msg').textContent=x.j.error||'No se pudo crear la prueba.'})
   .catch(function(){$('go').disabled=false;$('msg').className='msg err';$('msg').textContent='Error de conexión.'})};
